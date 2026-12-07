@@ -28,7 +28,7 @@ export const WEDDING = {
  * Google Apps Script Web App URL (Deploy → New deployment → Web app → copy the /exec URL).
  * Paste it here after deploying Code.ts; RSVP and wishes are written to the Google Sheet.
  */
-export const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCCEdQwXPZSrzPFFIYOJ3Zu_THvz3SNh2vtcTCfeWTXQmbQwgH-5EF-0XgafjBDW8K-g/exec";
+export const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxH47e7djkF-mjOTrhKp7EecD9JrDkFFOIzHpteRJHoglqeUd67RyEDsU0SQnFHIf68XA/exec";
 
 export const PREFIXES = ["Mr.", "Mrs.", "Miss", "Mr. & Mrs.", "Family", "Dear"] as const;
 export type Prefix = (typeof PREFIXES)[number];
