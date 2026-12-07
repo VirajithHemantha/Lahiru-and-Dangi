@@ -780,31 +780,34 @@ export default function WeddingInvitation() {
                     </div>
                   </motion.div>
 
-                  {/* Arched Map Container */}
+                  {/* Venue Map */}
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    onClick={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(WEDDING.mapsQuery)}`, '_blank')}
-                    className="relative w-full max-w-[450px] mx-auto aspect-[4/5] md:aspect-[3/4] rounded-t-full rounded-b-[2rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.15)] border-[12px] border-white bg-theme-100 overflow-hidden group cursor-pointer"
+                    className="relative w-full max-w-[450px] mx-auto aspect-[4/5] md:aspect-[3/4] rounded-t-[11rem] rounded-b-[2rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.15)] border-[12px] border-white bg-theme-100 overflow-hidden"
                   >
-                    <div className="absolute inset-0 border border-gold-200 rounded-t-full rounded-b-[1.5rem] pointer-events-none z-10" />
+                    <iframe
+                      title={`Map of ${WEDDING.venueName}, ${WEDDING.venueCity}`}
+                      src={`https://www.google.com/maps?q=${encodeURIComponent(WEDDING.mapsQuery)}&z=15&output=embed`}
+                      className="absolute inset-0 w-full h-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                    <div className="absolute inset-0 border border-gold-200 rounded-t-[10.3rem] rounded-b-[1.5rem] pointer-events-none z-10" />
 
-                    {/* The Hotel Image */}
-                    <div className="absolute inset-0 w-full h-full scale-[1.2] group-hover:scale-[1.15] transition-transform duration-[2s]">
-                      <img
-                        src="/images (3).jpg"
-                        className="w-full h-full object-cover hover:scale-105 transition-all duration-1000"
-                        alt={WEDDING.venueName}
-                      />
-                    </div>
-
-                    {/* Elegant fade overlay at bottom */}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/80 to-transparent h-32 pointer-events-none z-10 flex items-end justify-center pb-6">
-                      <p className="text-[8px] uppercase tracking-widest text-stone-500 font-bold bg-white/90 px-5 py-2 rounded-full shadow-sm backdrop-blur-md inline-flex items-center gap-2">
+                    {/* Open in Google Maps */}
+                    <div className="absolute inset-x-0 bottom-0 pointer-events-none z-10 flex justify-center pb-5">
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(WEDDING.mapsQuery)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pointer-events-auto text-[9px] uppercase tracking-widest text-stone-600 font-bold bg-white/95 px-5 py-2.5 rounded-full shadow-md backdrop-blur-md inline-flex items-center gap-2 hover:text-theme-700 transition-colors"
+                      >
                         <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                        View on Map
-                      </p>
+                        Open in Google Maps
+                      </a>
                     </div>
                   </motion.div>
                 </div>
