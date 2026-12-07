@@ -13,9 +13,10 @@ import { WEDDING, SCRIPT_URL, readGuestFromUrl } from "./wedding";
 const backgroundMusic = "/fani_ellie-goulding-love-me-like-you-do-mp3.mp3";
 
 
-const flowerCornerImage = "/silver_orchid_corner.png";
+const flowerCornerImage = "/images/orchid-decoration.png";
+const heroBackgroundImage = "/images/hero-background.jpg";
 const flowerArchImage = "/silver_orchid_arch.png";
-const brideGroomImage = "/images/10.png";
+const brideGroomImage = "/images/couple.jpg";
 
 type InviteImageProps = React.ComponentProps<"img"> & {
   eager?: boolean;
@@ -378,7 +379,7 @@ export default function WeddingInvitation() {
 
             {/* Corner flowers */}
             <div className="absolute top-0 left-0 w-44 h-44 pointer-events-none overflow-hidden z-20">
-              <img src={flowerCornerImage} className="w-full h-full object-contain -rotate-90" alt="" />
+              <img src={flowerCornerImage} className="w-full h-full object-contain -scale-x-100" alt="" />
             </div>
             <div className="absolute top-0 right-0 w-44 h-44 pointer-events-none overflow-hidden z-20">
               <img src={flowerCornerImage} className="w-full h-full object-contain" alt="" />
@@ -406,7 +407,7 @@ export default function WeddingInvitation() {
             {/* Hero Section */}
             <section 
               className="min-h-[100dvh] w-full flex items-center justify-center p-4 md:p-12 relative overflow-hidden bg-center bg-cover"
-              style={{ backgroundImage: "url('/ChatGPT Image Aug 29, 2026, 04_06_21 AM.png')" }}
+              style={{ backgroundImage: `url('${heroBackgroundImage}')` }}
             >
               {/* Background texture (optional, keep for effect) */}
               <div className="absolute inset-0 opacity-[0.03] paper-grain" />
@@ -549,15 +550,18 @@ export default function WeddingInvitation() {
                   transition={{ duration: 0.8, ease: "easeOut" }}
                   className="relative mb-10 md:mb-14"
                 >
-                  <div className="absolute -inset-3 md:-inset-4 rounded-[2rem] bg-theme-200/35 blur-xl" />
-                  <div className="relative bg-white/90 p-2.5 md:p-3 rounded-[2rem] border border-gold-200 shadow-[0_20px_50px_-20px_rgba(29,68,48,0.3)]">
+                  <div className="absolute -inset-3 md:-inset-4 rounded-[2rem] bg-pink-200/40 blur-xl" />
+                  <div className="relative bg-white/90 p-2.5 md:p-3 rounded-[2rem] border border-gold-200 shadow-[0_20px_50px_-20px_rgba(190,80,120,0.3)]">
                     <InviteImage
                       src={brideGroomImage}
-                      alt="Bride and groom wedding illustration"
+                      alt={`${WEDDING.groomName} and ${WEDDING.brideName} illustration`}
                       loading="eager"
-                      className="w-[200px] h-[240px] md:w-[270px] md:h-[320px] object-cover rounded-[1.6rem] border border-theme-100"
+                      className="w-[240px] h-[240px] md:w-[320px] md:h-[320px] object-cover rounded-[1.6rem] border border-theme-100"
                     />
                   </div>
+                  {/* Orchid decoration */}
+                  <img src={flowerCornerImage} alt="" aria-hidden="true" className="absolute -top-10 -right-12 md:-top-14 md:-right-16 w-28 md:w-40 pointer-events-none z-10 drop-shadow-sm" />
+                  <img src={flowerCornerImage} alt="" aria-hidden="true" className="absolute -bottom-10 -left-12 md:-bottom-14 md:-left-16 w-28 md:w-40 rotate-180 pointer-events-none z-10 drop-shadow-sm" />
                 </motion.div>
 
                 <div className="relative w-full flex flex-col md:flex-row items-center justify-center md:items-stretch gap-6 md:gap-10 my-12 md:my-20 z-10 px-2 lg:px-8">
