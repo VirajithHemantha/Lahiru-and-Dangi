@@ -219,9 +219,13 @@ export default function WeddingInvitation() {
     try {
       const body = new URLSearchParams({ formName, invitedAs, ...data });
 
-      // Form-encoded POST in no-cors mode: Apps Script receives it in e.parameter.
-      // The response is opaque (CORS), so a resolved fetch is treated as success.
-      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
+      // Form-encoded POST (a CORS "simple request"): Apps Script receives it in e.parameter
+      // and its JSON reply is readable, so failures are reported instead of assumed successful.
+      const res = await fetch(SCRIPT_URL, { method: "POST", body });
+      const json = await res.json().catch(() => null);
+      if (!json || json.result !== "success") {
+        throw new Error(json?.error || `Unexpected response (HTTP ${res.status})`);
+      }
 
       setSubmitStatus((s) => ({ ...s, [formName]: "success" }));
       if (formName === "rsvp") setRsvpData({ name: guestName, guests: "1", message: "" });
