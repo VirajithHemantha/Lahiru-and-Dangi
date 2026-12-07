@@ -396,6 +396,12 @@ export default function WeddingInvitation() {
             animate={{ opacity: 1 }}
             className="website-shell relative z-20 w-full"
           >
+            {/* Shared background for every section (RSVP keeps its own dark panel) */}
+            <div
+              aria-hidden="true"
+              className="fixed inset-0 z-0 bg-center bg-cover bg-no-repeat pointer-events-none"
+              style={{ backgroundImage: `url('${heroBackgroundImage}')` }}
+            />
             {/* Sticky Return Button */}
             <motion.button
               initial={{ opacity: 0, x: 20 }}
@@ -411,7 +417,6 @@ export default function WeddingInvitation() {
             {/* Hero Section */}
             <section 
               className="min-h-[100dvh] w-full flex items-center justify-center p-4 md:p-12 relative overflow-hidden bg-center bg-cover"
-              style={{ backgroundImage: `url('${heroBackgroundImage}')` }}
             >
               {/* Background texture (optional, keep for effect) */}
               <div className="absolute inset-0 opacity-[0.03] paper-grain" />
@@ -698,7 +703,7 @@ export default function WeddingInvitation() {
             </section>
 
             {/* Countdown Section */}
-            <section className="cv-auto py-24 md:py-36 bg-white relative border-y border-theme-100/30 flex flex-col items-center overflow-hidden">
+            <section className="cv-auto py-24 md:py-36 relative border-y border-theme-100/30 flex flex-col items-center overflow-hidden">
               {/* Premium Background Elements */}
               <div className="absolute inset-0 opacity-[0.03] paper-grain pointer-events-none" />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[800px] aspect-square bg-gold-100 blur-[120px] rounded-full opacity-20 pointer-events-none" />
@@ -737,7 +742,7 @@ export default function WeddingInvitation() {
             </section>
 
             {/* Venue Location Section */}
-            <section className="cv-auto py-24 md:py-36 bg-[#FFFFFF] relative overflow-hidden">
+            <section className="cv-auto py-24 md:py-36 relative overflow-hidden">
               {/* Decorative Background */}
               <div className="absolute inset-0 opacity-5 paper-grain pointer-events-none" />
               <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-theme-200 blur-[150px] rounded-full opacity-20 pointer-events-none" />
@@ -912,7 +917,7 @@ export default function WeddingInvitation() {
             </section>
 
             {/* Wishing Section and Footer Wrapper */}
-            <div className="relative bg-[#FFFFFF]">
+            <div className="relative">
               <div className="absolute inset-0 opacity-[0.03] paper-grain pointer-events-none" />
 
               <section className="cv-auto py-24 md:py-36 relative flex flex-col items-center overflow-hidden">
